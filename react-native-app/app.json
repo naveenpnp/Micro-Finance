@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Micro Finance",
+    "slug": "micro-finance-ledger",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070709",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "backgroundColor": "#070709",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "com.microfinance.ledger",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#070709"
+      },
+      "permissions": [
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.microfinance.ledger"
+    },
+    "plugins": [
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Micro Finance to unlock your collection ledger with biometrics."
+        }
+      ]
+    ]
+  }
+}

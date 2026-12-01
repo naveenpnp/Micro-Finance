@@ -1,0 +1,6 @@
+{
+  "name": "Micro Finance — தினசரி பேரேடு",
+  "description": "Offline-first Tamil daily, weekly, and monthly micro-finance collection ledger with append-only payments, audit logs, PDF/CSV reports, and encrypted Google Drive backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
