@@ -5,10 +5,15 @@ on:
   push:
     paths:
       - 'react-native-app/**'
+      - '.github/workflows/build-android-apk.yml'
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m
     defaults:
       run:
         working-directory: react-native-app
@@ -28,24 +33,34 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept preinstalled Android SDK licenses
+        shell: bash
+        run: |
+          set +o pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+          fi
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Generate native Android Gradle project
-        run: npx expo prebuild --platform android --non-interactive
+        run: npx expo prebuild --platform android --clean --non-interactive
 
       - name: Compile Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: ls -lh android/app/build/outputs/apk/release/app-release.apk
 
       - name: Upload Installable Android APK
         uses: actions/upload-artifact@v4
         with:
           name: MicroFinance-Android-APK
           path: react-native-app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
           retention-days: 30
